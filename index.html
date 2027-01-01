@@ -4,44 +4,203 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Raport benchmarku Nightingale V3</title>
-<link rel="stylesheet" href="assets/styles.css">
+<title>Quillet / Nightingale V3 — Raporty benchmarków</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --border: #d9dee7;
+    --text: #161b22;
+    --muted: #57606a;
+    --accent: #0969da;
+    --accent-soft: #ddf4ff;
+    --ok: #1a7f37;
+    --ok-soft: #dafbe1;
+    --shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-soft: rgba(56, 139, 253, 0.16);
+      --ok: #3fb950;
+      --ok-soft: rgba(46, 160, 67, 0.16);
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 36px 20px 56px;
+  }
+  header {
+    margin-bottom: 28px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .card {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .date {
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .pill.latest {
+    background: var(--accent-soft);
+    border-color: transparent;
+    color: var(--accent);
+  }
+  .pill.ok {
+    background: var(--ok-soft);
+    border-color: transparent;
+    color: var(--ok);
+  }
+  .desc {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .stats strong {
+    color: var(--text);
+  }
+  .archive {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .archive a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .archive a:hover {
+    text-decoration: underline;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+  }
+</style>
 </head>
-<body data-page="overview">
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="header-row">
-      <div class="brand">
-        <h1 id="report-title"><a href="index.html">Raport benchmarku Nightingale V3</a></h1>
-        <span class="subtitle" id="report-subtitle">Ładowanie podsumowania...</span>
-      </div>
-      <div class="header-actions">
-        <span id="audit-status-pill" class="pill">Ładowanie</span>
-        <button id="theme-toggle" class="btn btn-sm" type="button" aria-label="Przełącz motyw jasny i ciemny">Motyw</button>
-      </div>
-    </div>
-    <nav class="tablist" aria-label="Sekcje raportu">
-      <a class="tab" href="index.html" aria-current="page">Przegląd</a>
-      <a class="tab" href="nwl23.html">NWL23 (EN)</a>
-      <a class="tab" href="osps53.html">OSPS53 (PL)</a>
-      <a class="tab" href="endgame.html">Audyt końcówek<span class="count" id="cnt-endgame"></span></a>
-      <a class="tab" href="highlights.html">Najciekawsze zagrania<span class="count" id="cnt-highlights"></span></a>
-      <a class="tab" href="games.html">Przeglądarka partii<span class="count" id="cnt-games"></span></a>
-    </nav>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Quillet / Nightingale V3 — Raporty benchmarków</h1>
+      <p class="subtitle">Zarchiwizowane według dat raporty HTML z pełnym audytem końcówek (<code>ZeroWindowEndgameSolver</code>) oraz przeglądarką partii. Każdy raport zawiera sekcję <strong>Zakres benchmarku</strong> opisującą dokładnie, co było mierzone.</p>
+    </header>
+
+    <main class="list">
+      <a class="card" href="./2026-12-31/index.html">
+        <div class="card-top">
+          <span class="date">2026-12-31</span>
+          <div class="pills">
+            <span class="pill latest">Najnowszy</span>
+            <span class="pill ok">Po audycie</span>
+            <span class="pill"><code>aa881e0</code></span>
+            <span class="pill">14 000 partii</span>
+          </div>
+        </div>
+        <p class="desc">Wyrównanie limitów czasu Nightingale V3 do <strong>6 000 / 6 000 / 6 000 ms</strong> (jak Macondo BestBot) — powtórzono 4 486 dotkniętych partii z puli 2026-12-28 (9 514 bez zmian), z dokładnymi parametrami Woogles/turniejowymi dla rywali.</p>
+        <div class="stats">
+          <span>Wygrane NGv3: <strong>55,1%</strong> (7 685–6 253–62)</span>
+          <span>Śr. różnica: <strong>+14,65</strong></span>
+          <span>Błędy końcówki: <strong>5 / 1 724</strong></span>
+          <span>Czas/partię NG: <strong>37,95 s</strong></span>
+        </div>
+      </a>
+
+      <a class="card" href="./2026-12-28/index.html">
+        <div class="card-top">
+          <span class="date">2026-12-28</span>
+          <div class="pills">
+            <span class="pill ok">Po audycie</span>
+            <span class="pill"><code>e22ec93</code></span>
+            <span class="pill">14 000 partii</span>
+          </div>
+        </div>
+        <p class="desc">Bazowy benchmark Nightingale V3 przeciwko Macondo (HastyBot, BestBot, FastMlBot) i Quackle w słownikach NWL23 i OSPS53 (7 zestawień × 1 000 par duplikatowych, limity czasu 6 000 / 5 000 / 8 000 ms).</p>
+        <div class="stats">
+          <span>Wygrane NGv3: <strong>55,2%</strong> (7 692–6 245–63)</span>
+          <span>Śr. różnica: <strong>+14,65</strong></span>
+          <span>Błędy końcówki: <strong>6 / 1 736</strong></span>
+          <span>Czas/partię NG: <strong>38,28 s</strong></span>
+        </div>
+      </a>
+    </main>
+
+    <footer class="archive">
+      Surowe dane porównawcze PR #138 (3 500 partii w formacie <code>window.__LOAD_CHUNK__</code>): <a href="./pr138/summary.json"><code>pr138/summary.json</code></a> (katalog <code>pr138/data/</code>).
+    </footer>
   </div>
-</header>
-
-<main class="main">
-  <div id="live-region" class="sr-only" aria-live="polite"></div>
-  <div id="page-root"><div class="card"><div class="loading-bar">Ładowanie sekcji…</div></div></div>
-</main>
-
-<footer class="footer-note">
-  <span id="footer-meta">Samodzielny raport offline (działa bezpośrednio przez file://, zero zewnętrznych żądań).</span>
-  <span>Kliknij dowolną zakładkę u góry, aby błyskawicznie otworzyć wybraną sekcję raportu.</span>
-</footer>
-
-<script src="assets/app.js"></script>
-<script src="data/summary_core.js"></script>
 </body>
 </html>
